@@ -56,16 +56,16 @@ def main():
             if ru == rv:
                 continue
             while parent[ru] != ru:
-                parent[ru] = parent[parent[ru]]
-                ru = parent[ru]
+                parent[ru] = ru = parent[parent[ru]]
             while parent[rv] != rv:
-                parent[rv] = parent[parent[rv]]
-                rv = parent[rv]
+                parent[rv] = rv = parent[parent[rv]]
             if ru != rv:
                 if size[ru] < size[rv]:
-                    ru, rv = rv, ru
-                parent[rv] = ru
-                size[ru] += size[rv]
+                    parent[ru] = rv
+                    size[rv] += size[ru]
+                else:
+                    parent[rv] = ru
+                    size[ru] += size[rv]
                 total += w
                 taken += 1
                 if taken == need:
